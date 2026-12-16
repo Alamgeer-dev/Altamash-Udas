@@ -18,9 +18,9 @@ function Login({ onOk }) {
   return (
     <div className="admin-login">
       <div className="admin-login-card">
-        <div className="admin-login-mark">Ø§</div>
+        <div className="admin-login-mark">ا</div>
         <h1 className="admin-login-title">Admin Dashboard</h1>
-        <p className="admin-login-sub">ÛŒÛ Ø­ØµÛ ØµØ±Ù Ù…Ù†ØªØ¸Ù… Ú©Û’ Ù„ÛŒÛ’ ÛÛ’</p>
+        <p className="admin-login-sub">یہ حصہ صرف منتظم کے لیے ہے</p>
         <form onSubmit={submit} className="admin-form">
           <label className="field">
             <span>Password</span>
@@ -57,10 +57,10 @@ function PoetryManager({ onChange }) {
     try {
       if (editing) {
         await api.updatePoetry(editing, form)
-        setMsg('Sher update ho gaya.')
+        setMsg('شعر اپ ڈیٹ ہو گیا۔')
       } else {
         await api.createPoetry(form)
-        setMsg('Naya sher add ho gaya.')
+        setMsg('نیا شعر شامل ہو گیا۔')
       }
       reset(); await load(); onChange?.()
     } catch (e) { setMsg('Error: ' + e.message) }
@@ -73,7 +73,7 @@ function PoetryManager({ onChange }) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const del = async (id) => {
-    if (!confirm('Is sher ko delete karna hai?')) return
+    if (!confirm('کیا آپ اس شعر کو حذف کرنا چاہتے ہیں؟')) return
     try { await api.deletePoetry(id); await load(); onChange?.() } catch (e) { setMsg('Error: ' + e.message) }
   }
 
@@ -81,13 +81,13 @@ function PoetryManager({ onChange }) {
     <div className="admin-panel">
       <div className="panel-head">
         <h2>Poetry / Ashaar</h2>
-        <p>Main page par "Rozana ka Sher" featured ashaar mein se rotate hota hai. Aap jitne chahen ashaar add karen.</p>
+        <p>Main page par "Aaj ka Sher" featured ashaar mein se rotate hota hai. Aap jitne chahen ashaar add karen.</p>
       </div>
       <form onSubmit={submit} className="admin-form admin-form-card">
         <h3>{editing ? 'Edit Sher' : 'Naya Sher Add Karein'}</h3>
         <label className="field">
           <span>Sher / Poetry (har misra nayi line mein)</span>
-          <textarea rows={4} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} placeholder={"Ø§Ø¯Ø§Ø³ Ù„ÙØ¸ÙˆÚº Ù…ÛŒÚº Ø¨Ú¾ÛŒ Ø§ÛŒÚ© Ø­Ø³Ù† Ú†Ú¾Ù¾Ø§ Ø±ÛØªØ§ ÛÛ’\nØ¬Ùˆ Ø¯Ù„ Ø³Û’ Ù†Ú©Ù„Û’ ØªÙˆ Ø³Ø¯Ø§ Ø¨Ù†Ø§ Ø±ÛØªØ§ ÛÛ’"} required />
+          <textarea rows={4} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} placeholder={"اداس لفظوں میں بھی ایک حسن چھپا رہتا ہے\nجو دل سے نکلے تو سدا بنا رہتا ہے"} required />
         </label>
         <div className="field-row">
           <label className="field">
@@ -114,7 +114,7 @@ function PoetryManager({ onChange }) {
             <div className="admin-list-body">
               <div className="admin-list-text">{(p.text || '').split('\n').map((l,i) => <div key={i}>{l}</div>)}</div>
               <div className="admin-list-meta">
-                <span>â€” {p.author || 'Altamash Udas'}</span>
+                <span>— {p.author || 'Altamash Udas'}</span>
                 {p.is_featured ? <span className="badge badge-gold">Featured</span> : <span className="badge">Normal</span>}
               </div>
             </div>
@@ -134,12 +134,10 @@ function normalizePdfUrl(url) {
   if (!raw) return ''
   try {
     const u = new URL(raw)
-    // Google Drive file link: https://drive.google.com/file/d/ID/view?...
     const m = u.pathname.match(/\/file\/d\/([^/]+)/)
     if (u.hostname.includes('drive.google.com') && m && m[1]) {
       return `https://drive.google.com/uc?export=download&id=${m[1]}`
     }
-    // Google Drive open?id=ID
     const id = u.searchParams.get('id')
     if (u.hostname.includes('drive.google.com') && id) {
       return `https://drive.google.com/uc?export=download&id=${id}`
@@ -172,7 +170,7 @@ function BooksManager({ onChange }) {
       fd.append('file_url', normalizedUrl)
       if (file) fd.append('file', file)
       await api.createBook(fd)
-      setMsg('Book add ho gayi.')
+      setMsg('کتاب شامل ہو گئی۔')
       setForm({ title: '', description: '', cover_url: '', file_url: '' })
       setFile(null)
       e.target.reset()
@@ -182,7 +180,7 @@ function BooksManager({ onChange }) {
   }
 
   const del = async (id) => {
-    if (!confirm('Is book ko delete karna hai?')) return
+    if (!confirm('کیا آپ اس کتاب کو حذف کرنا چاہتے ہیں؟')) return
     try { await api.deleteBook(id); await load(); onChange?.() } catch (e) { setMsg('Error: ' + e.message) }
   }
 
@@ -359,4 +357,3 @@ export default function Admin({ onDataChange }) {
     </div>
   )
 }
-

@@ -284,13 +284,23 @@ code {
   line-height: 1.1;
 }
 .hero-title-ur {
-  font-family: 'Noto Nastaliq Urdu', serif;
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Nafees Nastaleeq', serif;
   font-size: clamp(54px, 9vw, 118px);
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.7;
   display: block;
   text-shadow: 0 4px 40px rgba(0,0,0,0.3);
+}
+.hero-title-en {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 3.2vw, 40px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-top: 10px;
 }
 .hero-tagline {
   font-family: 'Noto Nastaliq Urdu', serif;

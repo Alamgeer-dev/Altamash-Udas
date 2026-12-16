@@ -11,7 +11,6 @@ function usePublicData() {
       const d = await api.getPublic()
       setData(d)
     } catch (e) {
-      // fallback so site still looks alive
       setData((prev) => ({ ...prev, _error: e.message }))
     } finally {
       setLoading(false)
@@ -34,9 +33,9 @@ function Nav({ settings, onInstall, canInstall }) {
     <header className="nav">
       <div className="nav-inner container">
         <button className="brand" onClick={() => go('top')} aria-label="Home">
-          <span className="brand-mark">Ø§</span>
+          <span className="brand-mark">ا</span>
           <span className="brand-name">
-            <span className="brand-ur">Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³</span>
+            <span className="brand-ur">التماش اداس</span>
             <span className="brand-en">Altamash Udas</span>
           </span>
         </button>
@@ -44,15 +43,15 @@ function Nav({ settings, onInstall, canInstall }) {
           <span /><span /><span />
         </button>
         <nav className={`nav-links ${open ? 'open' : ''}`}>
-          <button onClick={() => go('ashaar')} className="nav-link">Ø§Ø´Ø¹Ø§Ø±</button>
-          <button onClick={() => go('books')} className="nav-link">Ú©ØªØ§Ø¨ÛŒÚº</button>
-          <button onClick={() => go('about')} className="nav-link">ØªØ¹Ø§Ø±Ù</button>
+          <button onClick={() => go('ashaar')} className="nav-link">اشعار</button>
+          <button onClick={() => go('books')} className="nav-link">کتابیں</button>
+          <button onClick={() => go('about')} className="nav-link">تعارف</button>
           {canInstall ? (
-            <button onClick={onInstall} className="btn btn-primary btn-small">Ø§ÛŒÙ¾ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº</button>
+            <button onClick={onInstall} className="btn btn-primary btn-small">ایپ ڈاؤن لوڈ کریں</button>
           ) : settings.app_download_url ? (
-            <a href={settings.app_download_url} className="btn btn-primary btn-small" target="_blank" rel="noreferrer">Ø§ÛŒÙ¾ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº</a>
+            <a href={settings.app_download_url} className="btn btn-primary btn-small" target="_blank" rel="noreferrer">ایپ ڈاؤن لوڈ کریں</a>
           ) : (
-            <button onClick={() => go('download')} className="btn btn-primary btn-small">Ø§ÛŒÙ¾ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº</button>
+            <button onClick={() => go('download')} className="btn btn-primary btn-small">ایپ ڈاؤن لوڈ کریں</button>
           )}
         </nav>
       </div>
@@ -62,7 +61,7 @@ function Nav({ settings, onInstall, canInstall }) {
 
 function Hero({ settings, poetry }) {
   const items = (poetry && poetry.length ? poetry : [
-    { text: 'Ø§Ø¯Ø§Ø³ Ù„ÙØ¸ÙˆÚº Ù…ÛŒÚº Ø¨Ú¾ÛŒ Ø§ÛŒÚ© Ø­Ø³Ù† Ú†Ú¾Ù¾Ø§ Ø±ÛØªØ§ ÛÛ’\nØ¬Ùˆ Ø¯Ù„ Ø³Û’ Ù†Ú©Ù„Û’ ØªÙˆ Ø³Ø¯Ø§ Ø¨Ù†Ø§ Ø±ÛØªØ§ ÛÛ’', author: 'Altamash Udas' }
+    { text: 'اداس لفظوں میں بھی ایک حسن چھپا رہتا ہے\nجو دل سے نکلے تو سدا بنا رہتا ہے', author: 'Altamash Udas' }
   ])
   const [idx, setIdx] = useState(0)
   const [visible, setVisible] = useState(true)
@@ -90,29 +89,30 @@ function Hero({ settings, poetry }) {
         <div className="orb orb-a" />
         <div className="orb orb-b" />
         <div className="grain" />
-        <div className="hero-calligraphy" aria-hidden="true">Ø§Ø¯Ø§Ø³</div>
+        <div className="hero-calligraphy" aria-hidden="true">اداس</div>
       </div>
       <div className="container hero-inner">
         <p className="eyebrow hero-eyebrow">
           <span className="eyebrow-line" />
-          <span>Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯</span>
+          <span>خوش آمدید</span>
           <span className="eyebrow-line" />
         </p>
         <h1 className="hero-title">
-          <span className="hero-title-ur">{settings.site_name || 'Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³'}</span>
+          <span className="hero-title-ur">التماش اداس</span>
+          <span className="hero-title-en">{settings.site_name || 'Altamash Udas'}</span>
         </h1>
-        <p className="hero-tagline">{settings.tagline || 'Ù„ÙØ¸ÙˆÚº Ù…ÛŒÚº ÚˆÙˆØ¨ÛŒ ÛÙˆØ¦ÛŒ Ø±ÙˆØ­ Ú©ÛŒ Ø¢ÙˆØ§Ø²'}</p>
+        <p className="hero-tagline">{settings.tagline || 'لفظوں میں ڈوبی ہوئی روح کی آواز'}</p>
 
         <div className="sher-card">
           <div className="sher-card-top">
-            <span className="sher-label">Ø¢Ø¬ Ú©Ø§ Ø´Ø¹Ø±</span>
-            <span className="sher-ornament">â¦</span>
+            <span className="sher-label">آج کا شعر</span>
+            <span className="sher-ornament">❦</span>
           </div>
           <div className={`sher-body ${visible ? 'sher-visible' : 'sher-hidden'}`}>
             <div className="sher-text">
               {lines.map((l, i) => <p key={i} className="sher-line">{l}</p>)}
             </div>
-            <p className="sher-author">â€” {current.author || 'Altamash Udas'}</p>
+            <p className="sher-author">— {current.author || 'Altamash Udas'}</p>
           </div>
           <div className="sher-dots">
             {items.slice(0, 12).map((_, i) => (
@@ -128,15 +128,15 @@ function Hero({ settings, poetry }) {
 
         <div className="hero-actions">
           <button className="btn btn-primary" onClick={() => document.getElementById('ashaar')?.scrollIntoView({behavior:'smooth'})}>
-            Ø§Ø´Ø¹Ø§Ø± Ù¾Ú‘Ú¾ÛŒÚº
+            اشعار پڑھیں
           </button>
           <button className="btn btn-ghost" onClick={() => document.getElementById('books')?.scrollIntoView({behavior:'smooth'})}>
-            Ú©ØªØ§Ø¨ÛŒÚº Ø¯ÛŒÚ©Ú¾ÛŒÚº
+            کتابیں دیکھیں
           </button>
         </div>
       </div>
       <div className="scroll-hint" aria-hidden="true">
-        <span>Ù†ÛŒÚ†Û’ Ø³Ú©Ø±ÙˆÙ„ Ú©Ø±ÛŒÚº</span>
+        <span>نیچے سکرول کریں</span>
         <span className="scroll-mouse"><span className="scroll-wheel" /></span>
       </div>
     </section>
@@ -149,25 +149,25 @@ function PoetrySection({ poetry }) {
     <section className="section section-poetry" id="ashaar">
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow"><span className="eyebrow-line" /><span>Ú©Ù„Ø§Ù…</span><span className="eyebrow-line" /></p>
-          <h2 className="section-title">Ù…Ù†ØªØ®Ø¨ Ø§Ø´Ø¹Ø§Ø±</h2>
-          <p className="section-sub">Ø¯Ù„ Ø³Û’ Ù†Ú©Ù„Û’ ÛÙˆØ¦Û’ Ù„ÙØ¸ØŒ Ø¬Ùˆ Ø³ÛŒØ¯Ú¾Û’ Ø±ÙˆØ­ ØªÚ© Ù¾ÛÙ†Ú†ÛŒÚº</p>
+          <p className="eyebrow"><span className="eyebrow-line" /><span>کلام</span><span className="eyebrow-line" /></p>
+          <h2 className="section-title">منتخب اشعار</h2>
+          <p className="section-sub">دل سے نکلے ہوئے لفظ، جو سیدھے روح تک پہنچیں</p>
         </div>
         {list.length === 0 ? (
           <div className="empty-note">
-            <span className="empty-ornament">â¦</span>
-            <p>Ø§Ø´Ø¹Ø§Ø± Ø¬Ù„Ø¯ Ø´Ø§Ù…Ù„ Ú©ÛŒÛ’ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û”</p>
+            <span className="empty-ornament">❦</span>
+            <p>اشعار جلد شامل کیے جائیں گے۔</p>
           </div>
         ) : (
           <div className="poetry-grid">
             {list.map((p, i) => (
               <article className="poetry-card" key={p.id || i} style={{animationDelay: `${Math.min(i * 0.05, 0.5)}s`}}>
-                <div className="poetry-card-ornament">â</div>
+                <div className="poetry-card-ornament">❝</div>
                 <div className="poetry-card-text">
                   {(p.text || '').split('\n').map((l, j) => <p key={j}>{l}</p>)}
                 </div>
                 <div className="poetry-card-footer">
-                  <span className="poetry-card-author">â€” {p.author || 'Altamash Udas'}</span>
+                  <span className="poetry-card-author">— {p.author || 'Altamash Udas'}</span>
                 </div>
               </article>
             ))}
@@ -184,14 +184,14 @@ function BooksSection({ books }) {
     <section className="section section-books" id="books">
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow"><span className="eyebrow-line" /><span>Ù„Ø§Ø¦Ø¨Ø±ÛŒØ±ÛŒ</span><span className="eyebrow-line" /></p>
-          <h2 className="section-title">Ú©ØªØ§Ø¨ÛŒÚº</h2>
-          <p className="section-sub">Ù…Ø·Ø§Ù„Ø¹Û Ú©ÛŒ Ø¯Ù†ÛŒØ§ â€” PDF Ú©ØªØ§Ø¨ÛŒÚº Ù¾Ú‘Ú¾ÛŒÚº Ø§ÙˆØ± ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº</p>
+          <p className="eyebrow"><span className="eyebrow-line" /><span>لائبریری</span><span className="eyebrow-line" /></p>
+          <h2 className="section-title">کتابیں</h2>
+          <p className="section-sub">مطالعہ کی دنیا — PDF کتابیں پڑھیں اور ڈاؤن لوڈ کریں</p>
         </div>
         {list.length === 0 ? (
           <div className="empty-note">
-            <span className="empty-ornament">âœ¦</span>
-            <p>Ú©ØªØ§Ø¨ÛŒÚº Ø¬Ù„Ø¯ Ø´Ø§Ù…Ù„ Ú©ÛŒ Ø¬Ø§Ø¦ÛŒÚº Ú¯ÛŒÛ”</p>
+            <span className="empty-ornament">✦</span>
+            <p>کتابیں جلد شامل کی جائیں گی۔</p>
           </div>
         ) : (
           <div className="books-grid">
@@ -204,7 +204,7 @@ function BooksSection({ books }) {
                       <img src={b.cover_url} alt={b.title} loading="lazy" />
                     ) : (
                       <div className="book-cover-fallback">
-                        <span className="book-cover-icon">ðŸ“–</span>
+                        <span className="book-cover-icon">📖</span>
                         <span className="book-cover-title">{b.title}</span>
                       </div>
                     )}
@@ -215,11 +215,11 @@ function BooksSection({ books }) {
                     <div className="book-actions">
                       {href ? (
                         <>
-                          <a className="btn btn-primary btn-small" href={href} target="_blank" rel="noreferrer">Ù¾Ú‘Ú¾ÛŒÚº</a>
-                          <a className="btn btn-ghost btn-small" href={href} download={b.file_name || true}>ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ</a>
+                          <a className="btn btn-primary btn-small" href={href} target="_blank" rel="noreferrer">پڑھیں</a>
+                          <a className="btn btn-ghost btn-small" href={href} download={b.file_name || true}>ڈاؤن لوڈ</a>
                         </>
                       ) : (
-                        <span className="book-soon">Ø¬Ù„Ø¯ Ø¯Ø³ØªÛŒØ§Ø¨</span>
+                        <span className="book-soon">جلد دستیاب</span>
                       )}
                     </div>
                   </div>
@@ -240,22 +240,22 @@ function AboutSection({ settings }) {
         <div className="about-visual">
           <div className="about-frame">
             <div className="about-frame-inner">
-              <span className="about-monogram">Ø§</span>
+              <span className="about-monogram">ا</span>
               <span className="about-name">Altamash<br/>Udas</span>
-              <span className="about-ornament">â¦</span>
+              <span className="about-ornament">❦</span>
             </div>
           </div>
         </div>
         <div className="about-content">
-          <p className="eyebrow eyebrow-right"><span className="eyebrow-line" /><span>ØªØ¹Ø§Ø±Ù</span></p>
-          <h2 className="section-title title-right">Ù…ÛŒØ±Û’ Ø¨Ø§Ø±Û’ Ù…ÛŒÚº</h2>
+          <p className="eyebrow eyebrow-right"><span className="eyebrow-line" /><span>تعارف</span></p>
+          <h2 className="section-title title-right">میرے بارے میں</h2>
           <p className="about-text">
-            {settings.about_text || 'Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³ â€” Ø§Ø±Ø¯Ùˆ Ø´Ø§Ø¹Ø±ÛŒ Ú©Ø§ Ø§ÛŒÚ© Ø§Ø­Ø³Ø§Ø³Û” ÛŒÛØ§Úº Ù„ÙØ¸ ØµØ±Ù Ù„Ú©Ú¾Û’ Ù†ÛÛŒÚº Ø¬Ø§ØªÛ’ØŒ Ù…Ø­Ø³ÙˆØ³ Ú©ÛŒÛ’ Ø¬Ø§ØªÛ’ ÛÛŒÚºÛ”'}
+            {settings.about_text || 'التماش اداس — اردو شاعری کا ایک احساس۔ یہاں لفظ صرف لکھے نہیں جاتے، محسوس کیے جاتے ہیں۔'}
           </p>
           <p className="about-text about-text-muted">
-            ÛŒÛ Ø¬Ú¯Û Ø§ÙÙ† Ø¯Ù„ÙˆÚº Ú©Û’ Ù„ÛŒÛ’ ÛÛ’ Ø¬Ùˆ Ø®Ø§Ù…ÙˆØ´ Ø±Û Ú©Ø± Ø¨Ú¾ÛŒ Ø¨ÛØª Ú©Ú†Ú¾ Ú©ÛÛ Ø¬Ø§ØªÛ’ ÛÛŒÚºÛ” Ù…ÛŒØ±ÛŒ Ø´Ø§Ø¹Ø±ÛŒ Ø§Ø¯Ø§Ø³ÛŒØŒ Ù…Ø­Ø¨ØªØŒ Ø§ÙˆØ± Ø²Ù†Ø¯Ú¯ÛŒ Ú©Û’ Ø§ÙÙ† Ù„Ù…Ø­Ø§Øª Ú©Ø§ Ø¹Ú©Ø³ ÛÛ’ Ø¬Ùˆ Ù„ÙØ¸ÙˆÚº Ù…ÛŒÚº ÚˆÚ¾Ù„ Ú©Ø± Ø§Ù…Ø± ÛÙˆ Ø¬Ø§ØªÛ’ ÛÛŒÚºÛ”
+            یہ جگہ اُن دلوں کے لیے ہے جو خاموش رہ کر بھی بہت کچھ کہہ جاتے ہیں۔ میری شاعری اداسی، محبت، اور زندگی کے اُن لمحات کا عکس ہے جو لفظوں میں ڈھل کر امر ہو جاتے ہیں۔
           </p>
-          <div className="about-signature">â€” Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³</div>
+          <div className="about-signature">— التماش اداس</div>
         </div>
       </div>
     </section>
@@ -267,16 +267,16 @@ function DownloadSection({ settings, onInstall, canInstall }) {
     <section className="section section-download" id="download">
       <div className="container download-card">
         <div className="download-copy">
-          <p className="eyebrow eyebrow-right"><span className="eyebrow-line" /><span>Ù…ÙˆØ¨Ø§Ø¦Ù„ Ø§ÛŒÙ¾</span></p>
-          <h2 className="section-title title-right">ÛÙ…ÛŒØ´Û Ø³Ø§ØªÚ¾ Ø±Ú©Ú¾ÛŒÚº</h2>
-          <p className="section-sub sub-right">Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³ Ú©ÛŒ Ø§ÛŒÙ¾ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº Ø§ÙˆØ± Ø´Ø§Ø¹Ø±ÛŒ Ú©Ùˆ Ø§Ù¾Ù†Û’ Ø³Ø§ØªÚ¾ Ø±Ú©Ú¾ÛŒÚº â€” Ú©Ø¨Ú¾ÛŒ Ø¨Ú¾ÛŒØŒ Ú©ÛÛŒÚº Ø¨Ú¾ÛŒÛ”</p>
+          <p className="eyebrow eyebrow-right"><span className="eyebrow-line" /><span>موبائل ایپ</span></p>
+          <h2 className="section-title title-right">ہمیشہ ساتھ رکھیں</h2>
+          <p className="section-sub sub-right">التماش اداس کی ایپ ڈاؤن لوڈ کریں اور شاعری کو اپنے ساتھ رکھیں — کبھی بھی، کہیں بھی۔</p>
           <div className="download-actions">
             {canInstall ? (
-              <button className="btn btn-primary" onClick={onInstall}>Ø§Ø¨Ú¾ÛŒ Ø§Ù†Ø³Ù¹Ø§Ù„ Ú©Ø±ÛŒÚº</button>
+              <button className="btn btn-primary" onClick={onInstall}>ابھی انسٹال کریں</button>
             ) : settings.app_download_url ? (
-              <a className="btn btn-primary" href={settings.app_download_url} target="_blank" rel="noreferrer">Ø§ÛŒÙ¾ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ú©Ø±ÛŒÚº</a>
+              <a className="btn btn-primary" href={settings.app_download_url} target="_blank" rel="noreferrer">ایپ ڈاؤن لوڈ کریں</a>
             ) : (
-              <p className="download-note">Ø§ÛŒÙ¾ Ú©Ø§ ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ù„Ù†Ú© Ø¬Ù„Ø¯ Ø¯Ø³ØªÛŒØ§Ø¨ ÛÙˆÚ¯Ø§Û” ÙÛŒ Ø§Ù„Ø­Ø§Ù„ Ø¢Ù¾ Ø§Ø³ ÙˆÛŒØ¨ Ø³Ø§Ø¦Ù¹ Ú©Ùˆ Ø§Ù¾Ù†Û’ Ù…ÙˆØ¨Ø§Ø¦Ù„ Ù¾Ø± <strong>Home Screen</strong> Ù¾Ø± Ø´Ø§Ù…Ù„ Ú©Ø± Ø³Ú©ØªÛ’ ÛÛŒÚºÛ”</p>
+              <p className="download-note">ایپ کا ڈاؤن لوڈ لنک جلد دستیاب ہوگا۔ فی الحال آپ اس ویب سائٹ کو اپنے موبائل پر <strong>Home Screen</strong> پر شامل کر سکتے ہیں۔</p>
             )}
           </div>
         </div>
@@ -284,10 +284,10 @@ function DownloadSection({ settings, onInstall, canInstall }) {
           <div className="phone-mock">
             <div className="phone-notch" />
             <div className="phone-screen">
-              <div className="phone-brand">Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³</div>
+              <div className="phone-brand">التماش اداس</div>
               <div className="phone-line" />
               <div className="phone-line short" />
-              <div className="phone-sher">{"Ø®Ø§Ù…ÙˆØ´ÛŒ Ø¨Ú¾ÛŒ Ø§ÛŒÚ© Ø²Ø¨Ø§Ù† ÛÛ’\nØ¨Ø³ Ø³Ù†Ù†Û’ ÙˆØ§Ù„Ø§ Ú†Ø§ÛÛŒÛ’"}</div>
+              <div className="phone-sher">{`خاموشی بھی ایک زبان ہے\nبس سننے والا چاہیے`}</div>
               <div className="phone-line" />
               <div className="phone-line short" />
             </div>
@@ -303,22 +303,22 @@ function Footer({ settings }) {
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <span className="brand-mark">Ø§</span>
+          <span className="brand-mark">ا</span>
           <div>
-            <div className="footer-name">Ø§Ù„ØªÙ…Ø§Ø´ Ø§Ø¯Ø§Ø³</div>
-            <div className="footer-tag">Ù„ÙØ¸ÙˆÚº Ù…ÛŒÚº ÚˆÙˆØ¨ÛŒ ÛÙˆØ¦ÛŒ Ø±ÙˆØ­ Ú©ÛŒ Ø¢ÙˆØ§Ø²</div>
+            <div className="footer-name">التماش اداس</div>
+            <div className="footer-tag">لفظوں میں ڈوبی ہوئی روح کی آواز</div>
           </div>
         </div>
         <div className="footer-links">
-          <a href="#ashaar" onClick={(e) => { e.preventDefault(); document.getElementById('ashaar')?.scrollIntoView({behavior:'smooth'}) }}>Ø§Ø´Ø¹Ø§Ø±</a>
-          <a href="#books" onClick={(e) => { e.preventDefault(); document.getElementById('books')?.scrollIntoView({behavior:'smooth'}) }}>Ú©ØªØ§Ø¨ÛŒÚº</a>
-          <a href="#about" onClick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({behavior:'smooth'}) }}>ØªØ¹Ø§Ø±Ù</a>
+          <a href="#ashaar" onClick={(e) => { e.preventDefault(); document.getElementById('ashaar')?.scrollIntoView({behavior:'smooth'}) }}>اشعار</a>
+          <a href="#books" onClick={(e) => { e.preventDefault(); document.getElementById('books')?.scrollIntoView({behavior:'smooth'}) }}>کتابیں</a>
+          <a href="#about" onClick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({behavior:'smooth'}) }}>تعارف</a>
           <Link to="/admin" className="footer-admin-link">Admin</Link>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>Â© {new Date().getFullYear()} {settings.site_name || 'Altamash Udas'}. All rights reserved.</span>
-        <span className="footer-made">Ù…Ø­Ø¨Øª Ø³Û’ Ø¨Ù†Ø§ÛŒØ§ Ú¯ÛŒØ§</span>
+        <span>© {new Date().getFullYear()} {settings.site_name || 'Altamash Udas'}. All rights reserved.</span>
+        <span className="footer-made">محبت سے بنایا گیا</span>
       </div>
     </footer>
   )
@@ -328,9 +328,9 @@ function Home({ settings, poetry, books, onInstall, canInstall }) {
   return (
     <>
       <Hero settings={settings} poetry={poetry} />
-      <div className="section-divider"><span>â¦</span></div>
+      <div className="section-divider"><span>❦</span></div>
       <PoetrySection poetry={poetry} />
-      <div className="section-divider"><span>âœ¦</span></div>
+      <div className="section-divider"><span>✦</span></div>
       <BooksSection books={books} />
       <AboutSection settings={settings} />
       <DownloadSection settings={settings} onInstall={onInstall} canInstall={canInstall} />
@@ -369,4 +369,3 @@ export default function App() {
     </div>
   )
 }
-
