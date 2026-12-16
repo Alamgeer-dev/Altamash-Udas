@@ -1,0 +1,25 @@
+﻿{
+  "name": "altamash-udas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:pages": "wrangler pages dev --compatibility-date=2024-12-01 -- npm run dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name altamash-udas",
+    "db:migrate": "wrangler d1 execute altamash-udas-db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute altamash-udas-db --remote --file=./schema.sql"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

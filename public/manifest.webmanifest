@@ -1,0 +1,19 @@
+{
+  "name": "Altamash Udas",
+  "short_name": "Altamash Udas",
+  "description": "اردو شاعری اور کتابوں کی دلکش دنیا — Altamash Udas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1410",
+  "theme_color": "#1a1410",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
