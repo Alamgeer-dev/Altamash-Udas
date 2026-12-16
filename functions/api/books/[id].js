@@ -35,6 +35,12 @@ export async function onRequestDelete({ request, env, params }) {
   if (row && row.file_key && env.BOOKS_BUCKET) {
     try { await env.BOOKS_BUCKET.delete(row.file_key); } catch {}
   }
+  try {
+    await env.DB.prepare('DELETE FROM book_file_chunks WHERE book_id = ?').bind(id).run();
+  } catch {}
+  try {
+    await env.DB.prepare('DELETE FROM book_files WHERE book_id = ?').bind(id).run();
+  } catch {}
 
   await env.DB.prepare('DELETE FROM books WHERE id = ?').bind(id).run();
   return json({ ok: true });

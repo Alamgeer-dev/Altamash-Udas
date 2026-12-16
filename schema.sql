@@ -18,6 +18,15 @@ CREATE TABLE IF NOT EXISTS books (
   created_at TEXT DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS book_files (
+  book_id INTEGER PRIMARY KEY,
+  file_name TEXT DEFAULT '',
+  mime_type TEXT DEFAULT 'application/pdf',
+  data_base64 TEXT NOT NULL,
+  created_at TEXT DEFAULT (datetime('now')),
+  FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL

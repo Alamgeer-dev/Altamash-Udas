@@ -129,6 +129,25 @@ function PoetryManager({ onChange }) {
   )
 }
 
+function normalizePdfUrl(url) {
+  const raw = (url || '').trim()
+  if (!raw) return ''
+  try {
+    const u = new URL(raw)
+    // Google Drive file link: https://drive.google.com/file/d/ID/view?...
+    const m = u.pathname.match(/\/file\/d\/([^/]+)/)
+    if (u.hostname.includes('drive.google.com') && m && m[1]) {
+      return `https://drive.google.com/uc?export=download&id=${m[1]}`
+    }
+    // Google Drive open?id=ID
+    const id = u.searchParams.get('id')
+    if (u.hostname.includes('drive.google.com') && id) {
+      return `https://drive.google.com/uc?export=download&id=${id}`
+    }
+  } catch {}
+  return raw
+}
+
 function BooksManager({ onChange }) {
   const [items, setItems] = useState([])
   const [form, setForm] = useState({ title: '', description: '', cover_url: '', file_url: '' })
@@ -145,11 +164,12 @@ function BooksManager({ onChange }) {
     e.preventDefault()
     setBusy(true); setMsg('')
     try {
+      const normalizedUrl = normalizePdfUrl(form.file_url)
       const fd = new FormData()
       fd.append('title', form.title)
       fd.append('description', form.description)
       fd.append('cover_url', form.cover_url)
-      fd.append('file_url', form.file_url)
+      fd.append('file_url', normalizedUrl)
       if (file) fd.append('file', file)
       await api.createBook(fd)
       setMsg('Book add ho gayi.')
@@ -170,7 +190,7 @@ function BooksManager({ onChange }) {
     <div className="admin-panel">
       <div className="panel-head">
         <h2>Books / Kitaben</h2>
-        <p>PDF books add karein. <strong>Free method:</strong> PDF ko Google Drive (public link), Internet Archive, ya kisi bhi free host par upload karein aur link yahan paste karein. Agar R2 configured ho to direct file upload bhi ho sakta hai.</p>
+        <p>PDF books add karein. Aap PDF file direct upload kar sakte hain (ye database mein save hogi) ya phir external PDF URL de sakte hain.</p>
       </div>
       <form onSubmit={submit} className="admin-form admin-form-card">
         <h3>Nayi Book Add Karein</h3>
@@ -188,14 +208,15 @@ function BooksManager({ onChange }) {
             <input value={form.cover_url} onChange={(e) => setForm({ ...form, cover_url: e.target.value })} placeholder="https://..." />
           </label>
           <label className="field">
-            <span>External PDF URL (optional)</span>
-            <input value={form.file_url} onChange={(e) => setForm({ ...form, file_url: e.target.value })} placeholder="https://...pdf" />
+            <span>External PDF URL (Free method)</span>
+            <input value={form.file_url} onChange={(e) => setForm({ ...form, file_url: e.target.value })} placeholder="Google Drive / Archive.org / direct PDF link" />
+            <small className="muted">Google Drive share link paste karein — system isay auto direct link mein convert kar dega.</small>
           </label>
         </div>
         <label className="field">
-          <span>Ya PDF File Upload Karein (R2 - optional)</span>
+          <span>PDF File Upload Karein (Database mein save)</span>
           <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-          <small className="muted">Free & easiest (abhi): Google Drive/Internet Archive par PDF upload karke uska public link "External PDF URL" mein paste karein. Direct R2 upload tab kaam karega jab R2 bucket bind ho.</small>
+          <small className="muted">Agar R2 configured nahi hai to PDF database (D1) mein save ho jayegi (abhi max ~4MB). Bohat bari files ke liye R2 best hai.</small>
         </label>
         {msg && <div className="form-msg">{msg}</div>}
         <div className="form-actions">
