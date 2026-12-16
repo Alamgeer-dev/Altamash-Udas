@@ -170,7 +170,7 @@ function BooksManager({ onChange }) {
     <div className="admin-panel">
       <div className="panel-head">
         <h2>Books / Kitaben</h2>
-        <p>PDF books upload karein. Aap direct PDF file upload kar sakte hain (Cloudflare R2) ya phir external PDF URL de sakte hain.</p>
+        <p>PDF books add karein. <strong>Free method:</strong> PDF ko Google Drive (public link), Internet Archive, ya kisi bhi free host par upload karein aur link yahan paste karein. Agar R2 configured ho to direct file upload bhi ho sakta hai.</p>
       </div>
       <form onSubmit={submit} className="admin-form admin-form-card">
         <h3>Nayi Book Add Karein</h3>
@@ -193,9 +193,9 @@ function BooksManager({ onChange }) {
           </label>
         </div>
         <label className="field">
-          <span>Ya PDF File Upload Karein (R2)</span>
+          <span>Ya PDF File Upload Karein (R2 - optional)</span>
           <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-          <small className="muted">Note: File upload ke liye Cloudflare R2 binding (BOOKS_BUCKET) configured honi chahiye.</small>
+          <small className="muted">Free & easiest (abhi): Google Drive/Internet Archive par PDF upload karke uska public link "External PDF URL" mein paste karein. Direct R2 upload tab kaam karega jab R2 bucket bind ho.</small>
         </label>
         {msg && <div className="form-msg">{msg}</div>}
         <div className="form-actions">
