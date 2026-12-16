@@ -10,11 +10,12 @@ binding = "DB"
 database_name = "altamash-udas-db"
 database_id = "4370e732-cc0a-42e1-b226-0191afbbb433"
 
-# R2 (Method 2 - direct PDF upload from Admin Dashboard)
+# R2 (optional - for large PDF uploads). Requires R2 enabled on account.
 # Run: npx wrangler r2 bucket create altamash-udas-books
-[[r2_buckets]]
-binding = "BOOKS_BUCKET"
-bucket_name = "altamash-udas-books"
+# Then uncomment these lines:
+# [[r2_buckets]]
+# binding = "BOOKS_BUCKET"
+# bucket_name = "altamash-udas-books"
 
 # Secrets (required)
 #   npx wrangler pages secret put ADMIN_PASSWORD --project-name altamash-udas
