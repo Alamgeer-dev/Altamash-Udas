@@ -239,10 +239,9 @@ function AboutSection({ settings }) {
       <div className="container about-layout">
         <div className="about-visual">
           <div className="about-frame">
-            <div className="about-frame-inner">
-              <span className="about-monogram">ا</span>
+            <img className="about-photo" src="/IMG-20241108-WA0004.jpg" alt="Altamash Udas" />
+            <div className="about-frame-overlay">
               <span className="about-name">Altamash<br/>Udas</span>
-              <span className="about-ornament">❦</span>
             </div>
           </div>
         </div>
